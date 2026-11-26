@@ -26,7 +26,7 @@ try {
       /<meta\s+(?:name|property)="(?:description|robots|og:title|og:description|og:url|og:image)"\s+content="[^"]*"\s*\/?>/g,
       "",
     );
-    const head = `<meta name="description" content="${escape(seo.description)}"><meta name="robots" content="${seo.robots}"><link rel="canonical" href="${seo.canonical}"><meta property="og:title" content="${escape(seo.title)}"><meta property="og:description" content="${escape(seo.description)}"><meta property="og:url" content="${seo.canonical}"><meta property="og:image" content="https://www.cromeacaoprimos.com.br/media/instagram/04.webp"><script id="primos-schema" type="application/ld+json">${JSON.stringify(seo.structuredData).replace(/</g, "\\u003c")}</script>`;
+    const head = `<meta name="description" content="${escape(seo.description)}"><meta name="robots" content="${seo.robots}"><link rel="canonical" href="${seo.canonical}"><meta property="og:title" content="${escape(seo.title)}"><meta property="og:description" content="${escape(seo.description)}"><meta property="og:url" content="${seo.canonical}"><meta property="og:image" content="${escape(seo.image)}"><script id="primos-schema" type="application/ld+json">${JSON.stringify(seo.structuredData).replace(/</g, "\\u003c")}</script>`;
     html = html
       .replace("</head>", `${head}</head>`)
       .replace(
@@ -40,10 +40,10 @@ try {
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.writeFile(target, html);
   }
-  const urls = indexableRoutes.map((route) => getSeo(route).canonical);
+  const pages = indexableRoutes.map((route) => getSeo(route));
   await fs.writeFile(
     "dist/sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${escape(url)}</loc></url>`).join("")}</urlset>`,
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${pages.map((page) => `<url><loc>${escape(page.canonical)}</loc><image:image><image:loc>${escape(page.image)}</image:loc></image:image></url>`).join("")}</urlset>`,
   );
   console.log(
     `Rendered ${indexableRoutes.length} indexable pages, 404 and sitemap.`,

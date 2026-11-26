@@ -1,7 +1,9 @@
-import { business, productGroups } from "./final-data";
+import { business, productGroups, getPhoto } from "./final-data";
 import { routeHref } from "./routing";
+import { servicePages } from "./service-content";
 export const SITE_URL = "https://www.cromeacaoprimos.com.br";
 export const indexableRoutes = [
+  ...Object.keys(servicePages),
   "inicio",
   "pecas",
   "banhos",
@@ -18,7 +20,7 @@ const content: Record<string, [string, string]> = {
   ],
   pecas: [
     "Cromação de Peças: Hastes, Molas e Mais | Primos",
-    "Conheça peças com acabamento da Primos: hastes de panela, pesos, dobradiças, torneiras, canoplas, flexíveis, guidões e molas. Atendimento em São Paulo.",
+    "Cromação e niquelação de hastes de panela, parafusos, pesos, dobradiças, torneiras, canoplas, flexíveis, guidões e molas em São Paulo. Unidades e lotes.",
   ],
   banhos: [
     "Cromação e Niquelação: Banhos e Acabamentos | Primos",
@@ -49,13 +51,16 @@ export function getSeo(routeKey: string) {
   const route = routeKey.split("?")[0];
   const slug = route.split("/")[1];
   const group = productGroups.find((g) => g.slug === slug);
-  const [title, description] = group
+  const service = servicePages[route];
+  const [title, description] = service ? [service.title, service.description] : group
     ? [
-        `Acabamento de ${group.name} em São Paulo | Primos`,
+        `Cromação de ${group.name} em São Paulo | Primos`,
         `Cromação e niquelação de ${group.name.toLowerCase()} em São Paulo. Atendimento em unidades e lotes. Envie fotos e consulte o acabamento com a Primos.`,
       ]
     : content[route] || content["404"];
   const canonical = `${SITE_URL}${routeHref(route)}`;
+  const photo = getPhoto(service?.photo || group?.cover || "hastes-1");
+  const image = `${SITE_URL}/${photo.src}`;
   const organization = {
     "@type": "LocalBusiness",
     "@id": `${SITE_URL}/#empresa`,
@@ -115,6 +120,15 @@ export function getSeo(routeKey: string) {
       isPartOf: { "@id": `${SITE_URL}/#site` },
     },
   ];
+  if (service?.bath || group) graph.push({
+    "@type": "Service",
+    "@id": `${canonical}#servico`,
+    name: service?.name || `Cromação e niquelação de ${group?.name.toLowerCase()}`,
+    description,
+    url: canonical,
+    provider: { "@id": `${SITE_URL}/#empresa` },
+    areaServed: { "@type": "City", name: "São Paulo" },
+  });
   if (route !== "inicio" && route !== "404")
     graph.push({
       "@type": "BreadcrumbList",
@@ -147,6 +161,7 @@ export function getSeo(routeKey: string) {
     title,
     description,
     canonical,
+    image,
     robots:
       route === "404"
         ? "noindex,follow"
@@ -173,7 +188,7 @@ export function updateSeo(routeKey: string) {
   meta("property", "og:title", seo.title);
   meta("property", "og:description", seo.description);
   meta("property", "og:url", seo.canonical);
-  meta("property", "og:image", `${SITE_URL}/media/instagram/04.webp`);
+  meta("property", "og:image", seo.image);
   let canonical = document.head.querySelector<HTMLLinkElement>(
     'link[rel="canonical"]',
   );

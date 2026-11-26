@@ -6,8 +6,8 @@ import { chromium, expect } from "@playwright/test";
 const origin = "https://www.cromeacaoprimos.com.br";
 const sitemap = await fs.readFile("dist/sitemap.xml", "utf8");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-assert.equal(urls.length, 16);
-assert.equal(new Set(urls).size, 16);
+assert.equal(urls.length, 19);
+assert.equal(new Set(urls).size, 19);
 assert(urls.includes(`${origin}/pecas/parafusos`));
 const titles = new Set(),
   descriptions = new Set();
@@ -112,6 +112,18 @@ try {
       "href",
       url,
     );
+    const targets = await interactive.locator('main a[href^="/"]').evaluateAll(nodes => nodes.map(n => n.getAttribute('href').split('?')[0]));
+    for (const target of targets) assert(urls.includes(origin + target), `Unknown internal link ${target}`);
+  }
+  for (const width of [390, 1440]) {
+    await interactive.setViewportSize({width, height: 900});
+    for (const slug of ['cromacao-em-sao-paulo','niquelacao-em-sao-paulo','orcamento-de-cromacao']) {
+      await interactive.goto(`http://127.0.0.1:5188/${slug}`);
+      assert(await interactive.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug} overflow at ${width}`);
+      await interactive.locator('.s-questions summary').first().click();
+      await expect(interactive.locator('.s-questions details').first()).toHaveAttribute('open','');
+      await interactive.screenshot({path:`.playwright/seo-${slug}-${width}.png`,fullPage:true});
+    }
   }
   await interactive.goto("http://127.0.0.1:5188/contato?peca=hastes");
   await expect(interactive.locator("#piece")).toHaveValue("Hastes de panela");
@@ -127,7 +139,7 @@ try {
   await expect(interactive.locator("h1")).toContainText("Mario Reis");
   assert.deepEqual(errors, []);
   console.log(
-    "SEO: 16 pages with pre-rendered content, unique metadata, schemas, canonical, sitemap, verification, no-JS access, hydration, navigation/back, legacy hashes and HTTP 404 passed.",
+    "SEO: 19 pages, internal links, mobile/desktop services, FAQs, pre-rendered content, unique metadata, schemas, canonical, sitemap, verification, no-JS access, hydration, navigation/back, legacy hashes and HTTP 404 passed.",
   );
 } finally {
   await browser.close();

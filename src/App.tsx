@@ -23,6 +23,9 @@ import {
 } from "./components/FinalPages";
 import { Arrow, RouteLink } from "./components/FinalShared";
 import "./final.css";
+import "./services.css";
+import { ServicePage } from "./components/ServicePages";
+import { servicePages } from "./service-content";
 
 const navItems = [
   { to: "inicio", label: "Início" },
@@ -304,6 +307,8 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
               Voltar ao in?cio
             </RouteLink>
           </section>
+        ) : servicePages[page] ? (
+          <ServicePage slug={page} />
         ) : page === "inicio" ? (
           <Home />
         ) : page === "pecas" ? (
@@ -341,6 +346,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
             <div>
               <EyebrowFooter>CONTATO</EyebrowFooter>
               <span>{business.hours}</span>
+              <span>Rua Frei Inocêncio, 46 — Jardim São Gabriel<br />São Paulo – SP · CEP 03940-050</span>
               <a href={waLink()} target="_blank" rel="noopener noreferrer">
                 {business.phone}
               </a>
@@ -359,6 +365,9 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
               <RouteLink to="pecas">Peças & aplicações</RouteLink>
               <RouteLink to="banhos">Banhos & acabamentos</RouteLink>
               <RouteLink to="processo">Processo</RouteLink>
+              <RouteLink to="cromacao-em-sao-paulo">Cromação em São Paulo</RouteLink>
+              <RouteLink to="niquelacao-em-sao-paulo">Niquelação em São Paulo</RouteLink>
+              <RouteLink to="orcamento-de-cromacao">Como pedir orçamento</RouteLink>
             </div>
             <div>
               <EyebrowFooter>NOSSA HISTÓRIA</EyebrowFooter>

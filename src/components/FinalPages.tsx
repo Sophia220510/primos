@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ServiceLinks, ProductAdvice } from "./ServicePages";
 import type { FormEvent } from "react";
 import PieceStudio from "./PieceStudio";
 import {
@@ -149,6 +150,7 @@ export function Home() {
       <Showcase />
       <MovingBand />
       <Introduction />
+      <ServiceLinks />
       <Collection featured />
       <Flagship />
       <FinishExplorer />
@@ -249,6 +251,7 @@ export function ProductDetail({
           </RouteLink>
         </aside>
       </section>
+      <ProductAdvice slug={slug} />
       <section className="f-related f-container">
         <Eyebrow>OUTRAS PEÇAS</Eyebrow>
         <div>
@@ -300,6 +303,7 @@ export function BathsPage({ query = "" }: { query?: string }) {
           Conheça o processo <Arrow />
         </RouteLink>
       </div>
+      <ServiceLinks />
       {baths.map((b) => (
         <section
           id={b.id}

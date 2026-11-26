@@ -4,6 +4,9 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/cromacao-em-sao-paulo", "destination": "/cromacao-em-sao-paulo.html" },
+    { "source": "/niquelacao-em-sao-paulo", "destination": "/niquelacao-em-sao-paulo.html" },
+    { "source": "/orcamento-de-cromacao", "destination": "/orcamento-de-cromacao.html" },
     { "source": "/pecas/parafusos", "destination": "/pecas/parafusos.html" },
     { "source": "/pecas", "destination": "/pecas.html" },
     { "source": "/banhos", "destination": "/banhos.html" },
@@ -30,12 +33,12 @@
     { "source": "/trabalhos", "destination": "/pecas", "permanent": true },
     {
       "source": "/cromacao",
-      "destination": "/banhos?tipo=cromacao",
+      "destination": "/cromacao-em-sao-paulo",
       "permanent": true
     },
     {
       "source": "/niquelacao",
-      "destination": "/banhos?tipo=niquelacao",
+      "destination": "/niquelacao-em-sao-paulo",
       "permanent": true
     }
   ]

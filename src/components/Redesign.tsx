@@ -48,7 +48,7 @@ export function Showcase() {
         </h1>
         <div className="r-hero-bottom-copy">
           <p>
-            Cromação e niquelação para peças em ferro, metais e zamac.
+            Serviços de cromação e niquelação em São Paulo para peças em ferro, metais e zamac.
             Experiência de quem conhece cada etapa do trabalho.
           </p>
           <div className="r-cta-actions">

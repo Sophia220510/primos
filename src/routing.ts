@@ -1,11 +1,13 @@
 import media from "./client-media.json";
+import { servicePages } from "./service-content";
 export const legacyRoutes: Record<string, string> = {
   servicos: "banhos",
   trabalhos: "pecas",
-  cromacao: "banhos?tipo=cromacao",
-  niquelacao: "banhos?tipo=niquelacao",
+  cromacao: "cromacao-em-sao-paulo",
+  niquelacao: "niquelacao-em-sao-paulo",
 };
 const pages = new Set([
+  ...Object.keys(servicePages),
   "inicio",
   "pecas",
   "banhos",

@@ -1,0 +1,14 @@
+.s-services,.s-product-advice,.s-questions{padding-block:clamp(36px,6vw,80px)}
+.s-services h2,.s-product-advice h2,.s-questions h2{font-size:clamp(26px,3vw,44px);line-height:1.15;letter-spacing:-.035em;max-width:850px;margin-bottom:24px}
+.s-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.s-service-card{padding:28px;border:1px solid #bdc9d3;background:#eef3f7;display:flex;flex-direction:column;gap:18px;transition:border-color .2s,background .2s}
+.s-service-card:hover{border-color:#215f93;background:#e6eff6}
+.s-service-card h3{font-size:25px;line-height:1.2}.s-service-card p,.s-product-advice p,.s-copy p,.s-service-aside p,.s-questions p{font-size:17px;line-height:1.75;color:#405163}
+.s-service-card span{margin-top:auto;color:#164c76;font-weight:600}
+.s-detail{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start;padding-block:30px}
+.s-copy section{margin-bottom:36px}.s-copy h2{font-size:clamp(24px,2.4vw,32px);line-height:1.2;margin-bottom:14px;letter-spacing:-.025em}
+.s-service-aside{padding:24px;background:#edf2f6;display:flex;flex-direction:column;gap:20px;min-width:0}.s-service-aside img{width:100%;height:auto;max-height:440px;object-fit:cover}.s-service-aside h2{font-size:28px}.s-service-aside a{overflow-wrap:anywhere}.s-service-aside .s-photo-caption{font-size:12px;margin-top:-14px}
+.s-piece-links,.s-inline-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.s-piece-links a,.s-inline-links a{border-bottom:1px solid #a2b4c3;padding:8px 0;margin-right:16px;color:#184c75;font-size:16px}
+.s-product-advice{border-top:1px solid #c3ced6}.s-product-advice p{max-width:900px}
+.s-questions details{border-top:1px solid #bbc9d3;padding:20px 0}.s-questions summary{cursor:pointer;font-size:20px;font-weight:600}.s-questions p{margin-top:15px;max-width:850px}
+@media(max-width:800px){.s-service-grid,.s-detail{grid-template-columns:1fr}.s-service-card{padding:22px}.s-service-aside{padding:20px}.s-service-aside .f-button{white-space:normal;line-height:1.5}.s-copy section{margin-bottom:28px}}
